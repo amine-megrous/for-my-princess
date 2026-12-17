@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Special One 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #2b070e;
+      --bg-mid: #470e18;
+      --bg-soft: #5c1421;
+      --blush: #f9b5cc;
+      --blush-bright: #f472a1;
+      --cream: #fff8f1;
+      --parchment: #fdf2e4;
+      --gold: #d4af37;
+      --gold-soft: #edd188;
+      --ink-dark: #421723;
+      --ink-light: #fff3f6;
+      --shadow-lux: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(244, 114, 161, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.12), transparent 42%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #320911 100%);
+      background-attachment: fixed;
+      color: var(--ink-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* خلفية بتلات ونجوم عائمة */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .ambient-dot {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.35; }
+      85% { opacity: 0.25; }
+      100% { transform: translateY(-115vh) rotate(180deg) scale(1.1); opacity: 0; }
+    }
+
+    /* زر تبديل اللغة */
+    .lang-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 1200;
+      background: rgba(255, 248, 241, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(249, 181, 204, 0.5);
+      color: var(--cream);
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+    html[dir="ltr"] .lang-btn { left: auto; right: 16px; }
+    .lang-btn:hover { background: var(--blush-bright); border-color: var(--blush-bright); transform: translateY(-2px); }
+
+    /* زر الموسيقى العائم الصغير */
+    .mini-music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1200;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 248, 241, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(237, 209, 136, 0.55);
+      color: var(--gold-soft);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    html[dir="ltr"] .mini-music-btn { right: auto; left: 16px; }
+    .mini-music-btn.playing { animation: spinSlow 4s linear infinite; background: rgba(244, 114, 161, 0.28); }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+
+    /* =========================================
+       شاشة الظرف ثلاثي الأبعاد
+    ========================================= */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(244, 114, 161, 0.18), transparent 60%),
+        linear-gradient(155deg, #2d070e, #4c101b, #28060c);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+      padding: 20px;
+      text-align: center;
+    }
+    #intro-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .intro-top-emoji { font-size: 2rem; margin-bottom: 18px; animation: gentleFloat 2.6s ease-in-out infinite; }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 300px;
+      height: 196px;
+      cursor: pointer;
+      perspective: 1100px;
+      margin-bottom: 30px;
+    }
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #f8bfd2, #ee9bb8);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.5), 0 0 30px rgba(249, 181, 204, 0.2);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 114px solid #f4a4c0;
+      transform-origin: top;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+    }
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-left: 150px solid #fcd2e0;
+      border-right: 150px solid #fcd2e0;
+      border-bottom: 104px solid #f6adc6;
+      border-top: 92px solid transparent;
+      border-radius: 0 0 14px 14px;
+      z-index: 2;
+    }
+    .envelope-letter {
+      position: absolute;
+      bottom: 12px; left: 16px;
+      width: 268px; height: 168px;
+      background: var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s;
+      z-index: 1;
+      color: var(--ink-dark);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+    .heart-seal {
+      position: absolute;
+      top: 92px; left: 50%;
+      transform: translateX(-50%);
+      width: 46px; height: 46px;
+      background: radial-gradient(circle, #b51f3e, #7a0e25);
+      border: 2px solid var(--gold-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      z-index: 4;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+    .envelope-wrapper.open .envelope-letter { transform: translateY(-96px); z-index: 4; }
+    .envelope-wrapper.open .heart-seal { opacity: 0; transform: translateX(-50%) scale(0.5); }
+
+    .intro-hint {
+      font-size: 1.05rem;
+      color: var(--blush);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      animation: pulseText 2s infinite;
+    }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* =========================================
+       إطار التطبيق الرئيسي (Single Page Views)
+    ========================================= */
+    #app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 68px 18px 80px;
+      display: none;
+      min-height: 100vh;
+    }
+    #app-shell.visible { display: block; }
+
+    .view {
+      display: none;
+      animation: viewEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .view.active { display: block; }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* الهيدر الصغير */
+    .top-emoji-badge {
+      text-align: center;
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+    .hub-title {
+      text-align: center;
+      font-family: 'Great Vibes', 'Amiri', cursive;
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--cream);
+      text-shadow: 0 4px 18px rgba(244, 114, 161, 0.35);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    html[lang="ar"] .hub-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+    }
+    .hub-subtitle {
+      text-align: center;
+      color: var(--blush);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      opacity: 0.92;
+    }
+
+    /* العداد الزمني الصغير الأنيق في الواجهة الرئيسية */
+    .counter-strip {
+      max-width: 520px;
+      margin: 0 auto 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: rgba(255, 248, 241, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(237, 209, 136, 0.32);
+      border-radius: 20px;
+      padding: 14px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .c-box { text-align: center; }
+    .c-num {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+      font-family: 'Playfair Display', serif;
+    }
+    .c-lbl {
+      font-size: 0.74rem;
+      color: var(--blush);
+      opacity: 0.92;
+    }
+
+    /* =========================================
+       قائمة الأقسام الكيوت (Hub Menu) مثل الفيديو
+    ========================================= */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 16px;
+      max-width: 600px;
+      margin: 0 auto 34px;
+    }
+    @media (min-width: 660px) {
+      .hub-grid { grid-template-columns: repeat(3, 1fr); max-width: 740px; gap: 26px 22px; }
+    }
+
+    .hub-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px 16px;
+      background: rgba(255, 248, 241, 0.06);
+      border: 1px solid rgba(249, 181, 204, 0.24);
+      border-radius: 26px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+    .hub-item:hover {
+      transform: translateY(-7px) scale(1.03);
+      background: rgba(255, 248, 241, 0.13);
+      border-color: rgba(249, 181, 204, 0.68);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35), 0 0 22px rgba(244, 114, 161, 0.22);
+    }
+    .hub-icon-wrap {
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+      animation: bobSticker 3.2s ease-in-out infinite;
+    }
+    .hub-item:nth-child(2n) .hub-icon-wrap { animation-delay: 0.6s; }
+    .hub-item:nth-child(3n) .hub-icon-wrap { animation-delay: 1.2s; }
+    @keyframes bobSticker {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .hub-icon-wrap svg { width: 100%; height: 100%; }
+
+    .hub-item-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.48rem;
+      color: var(--cream);
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    html[lang="ar"] .hub-item-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    /* زر العودة (back) الأنيق المسطر مثل الفيديو */
+    .back-btn-wrap {
+      text-align: center;
+      margin-top: 38px;
+      position: relative;
+      z-index: 20;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--cream);
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-bottom: 2px solid rgba(255, 243, 246, 0.8);
+      transition: all 0.25s ease;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+    }
+    html[lang="ar"] .back-btn {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+    .back-btn:hover { color: var(--blush); border-bottom-color: var(--blush); transform: scale(1.06); }
+
+    /* =========================================
+       قسم الرسالة (ورقة فاخرة مزينة بالورود والبجع)
+    ========================================= */
+    .parchment-card {
+      position: relative;
+      max-width: 650px;
+      margin: 10px auto;
+      padding: 58px 34px 48px;
+      background:
+        radial-gradient(circle at 50% 0%, #fffefb, #fdf3e6 55%, #f5e2ce 100%);
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 8px rgba(255, 255, 255, 0.65),
+        inset 0 0 0 11px rgba(212, 175, 55, 0.35);
+      text-align: center;
+      overflow: hidden;
+      color: var(--ink-dark);
+    }
+    .floral-corner {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .fc-tl { top: 0; left: 0; }
+    .fc-tr { top: 0; right: 0; transform: scaleX(-1); }
+    .fc-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .fc-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+    .letter-emoji-top { font-size: 1.7rem; margin-bottom: 6px; position: relative; z-index: 2; }
+    .letter-heading-script {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #5b2232;
+      margin-bottom: 20px;
+      letter-spacing: 0.6px;
+      position: relative;
+      z-index: 2;
+    }
+    .letter-handwritten {
+      font-family: 'Dancing Script', 'Cairo', cursive;
+      font-size: 1.52rem;
+      line-height: 1.65;
+      color: #3a1822;
+      direction: ltr;
+      text-align: center;
+      white-space: pre-line;
+      position: relative;
+      z-index: 2;
+    }
+    .swans-ornament {
+      width: 170px;
+      margin: 22px auto 0;
+      position: relative;
+      z-index: 2;
+      opacity: 0.9;
+    }
+
+    /* =========================================
+       قسم الصور (كومة -> حبل تعليق Gingham + مشابك)
+    ========================================= */
+    .section-script-title {
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.35rem;
+      color: var(--cream);
+      margin-bottom: 6px;
+      text-shadow: 0 4px 16px rgba(244, 114, 161, 0.35);
+    }
+    html[lang="ar"] .section-script-title {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .section-hint {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--blush);
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .stack-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      margin: 10px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.55s ease;
+    }
+    /* حبل الذكريات (يظهر عند انتشار الصور) */
+    .garland-string {
+      position: absolute;
+      top: 0;
+      left: 4%;
+      right: 4%;
+      height: 28px;
+      border-bottom: 2px solid var(--gold-soft);
+      border-radius: 0 0 50% 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease 0.25s;
+    }
+    .stack-stage.spread .garland-string { opacity: 0.9; }
+
+    .polaroid {
+      position: absolute;
+      width: 225px;
+      padding: 13px 13px 32px;
+      border-radius: 8px;
+      /* إطار Gingham وردي/بني عتيق مستوحى من الفيديو */
+      background-color: #fffaf5;
+      background-image:
+        linear-gradient(90deg, rgba(181, 124, 102, 0.24) 50%, transparent 50%),
+        linear-gradient(rgba(181, 124, 102, 0.24) 50%, transparent 50%);
+      background-size: 14px 14px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      transform-origin: top center;
+    }
+    .polaroid-inner-frame {
+      background: #fff;
+      padding: 5px;
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 1px rgba(181, 124, 102, 0.15);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+      background: #f5d6df;
+    }
+    .polaroid-caption {
+      margin-top: 9px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4a1c28;
+      background: rgba(255, 250, 245, 0.86);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    /* المشبك الخشبي + القلوب الصغيرة + التاج */
+    .clothespin {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 30px;
+      background: linear-gradient(90deg, #deb887, #c89f6d, #deb887);
+      border-radius: 3px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+      opacity: 0;
+      transition: opacity 0.4s ease 0.35s;
+      z-index: 5;
+    }
+    .clothespin::after {
+      content: '';
+      position: absolute;
+      top: 12px; left: -1px; right: -1px;
+      height: 3px;
+      background: #777;
+    }
+    .stack-stage.spread .clothespin { opacity: 1; }
+
+    .p-hearts {
+      position: absolute;
+      bottom: 26px;
+      left: -8px;
+      font-size: 1.15rem;
+      opacity: 0;
+      transition: opacity 0.4s ease 0.4s;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+    .stack-stage.spread .p-hearts { opacity: 1; }
+
+    .p-crown {
+      position: absolute;
+      top: -22px;
+      right: -12px;
+      font-size: 1.6rem;
+      transform: rotate(22deg);
+      opacity: 0;
+      transition: opacity 0.4s ease 0.45s;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    }
+    .stack-stage.spread .p-crown { opacity: 1; }
+
+    /* حالة التكديس: فقط الأولى ظاهرة بالكامل والباقي يطل من خلفها */
+    .stack-stage:not(.spread) .polaroid:nth-of-type(1) { z-index: 4; transform: rotate(-2deg) translate(0, 0); }
+    .stack-stage:not(.spread) .polaroid:nth-of-type(2) { z-index: 3; transform: rotate(7deg) translate(24px, 14px); }
+    .stack-stage:not(.spread) .polaroid:nth-of-type(3) { z-index: 2; transform: rotate(-8deg) translate(-26px, 22px); }
+    .stack-stage:not(.spread) .polaroid:nth-of-type(4) { z-index: 1; transform: rotate(10deg) translate(14px, 32px); }
+
+    /* حالة الانتشار: معلّقة في صفوف أنيقة */
+    .stack-stage.spread {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 44px 20px;
+      padding: 36px 8px 16px;
+      min-height: auto;
+    }
+    @media (min-width: 720px) {
+      .stack-stage.spread { grid-template-columns: repeat(4, 1fr); gap: 36px 18px; }
+    }
+    .stack-stage.spread .polaroid {
+      position: relative;
+      width: 100%;
+    }
+    .stack-stage.spread .polaroid:nth-of-type(odd) { transform: rotate(-3.5deg); }
+    .stack-stage.spread .polaroid:nth-of-type(even) { transform: rotate(3.5deg); }
+    .stack-stage.spread .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.04);
+      z-index: 10;
+      box-shadow: 0 22px 45px rgba(244, 114, 161, 0.35);
+    }
+
+    /* =========================================
+       قسم الأسباب الـ 6 + القط الكيوت المتحرك بالورد
+    ========================================= */
+    .reasons-stage {
+      position: relative;
+      max-width: 680px;
+      margin: 12px auto 0;
+      padding: 24px 18px 150px;
+      min-height: 410px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .reasons-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.15rem;
+      color: var(--cream);
+      margin-bottom: 24px;
+      text-shadow: 0 4px 16px rgba(244, 114, 161, 0.3);
+    }
+    html[lang="ar"] .reasons-heading {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+    .reasons-list {
+      list-style: none;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: start;
+      position: relative;
+      z-index: 3;
+    }
+    .reasons-list li {
+      position: relative;
+      padding: 8px 24px;
+      margin-bottom: 10px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: #fff2f6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: reasonReveal 0.6s ease forwards;
+    }
+    html[lang="ar"] .reasons-list li {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+    .reasons-list li::before {
+      content: '•';
+      position: absolute;
+      inset-inline-start: 6px;
+      color: var(--blush);
+      font-size: 1.4rem;
+    }
+    @keyframes reasonReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* القط الكيوت الحامل للورد المتحرك من مكان لآخر */
+    .cat-roamer {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      width: 158px;
+      height: 158px;
+      z-index: 5;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.5));
+      animation: catMoveAround 9s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .cat-roamer.hop { animation: catHop 0.5s ease; }
+    .cat-roamer img, .cat-roamer svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    @keyframes catMoveAround {
+      0%   { left: 4%;   bottom: 8px;  transform: rotate(-4deg) scale(1); }
+      22%  { left: 38%;  bottom: 22px; transform: rotate(3deg)  scale(1.04); }
+      48%  { left: calc(100% - 166px); bottom: 10px; transform: rotate(5deg) scale(1); }
+      72%  { left: 42%;  bottom: 28px; transform: rotate(-3deg) scale(1.03); }
+      100% { left: 4%;   bottom: 8px;  transform: rotate(-4deg) scale(1); }
+    }
+    @keyframes catHop {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.16) translateY(-28px) rotate(-6deg); }
+      70% { transform: scale(0.95) translateY(-5px) rotate(4deg); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    /* عين القط ترمش بلطف */
+    .cat-eye { transform-origin: center; animation: catBlink 4.2s infinite; }
+    @keyframes catBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+
+    /* قط صغير لطيف يتنقل برقة في الزاوية السفلية للواجهة الرئيسية أيضاً */
+    .hub-mini-cat {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      width: 74px;
+      height: 74px;
+      z-index: 900;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      animation: miniCatRoam 14s ease-in-out infinite;
+      display: none;
+    }
+    .hub-mini-cat.show { display: block; }
+    @keyframes miniCatRoam {
+      0%, 100% { transform: translateX(0) rotate(-4deg); }
+      50% { transform: translateX(calc(100vw - 110px)) rotate(5deg); }
+    }
+
+    /* =========================================
+       قسم أشياء تحبينها — شرائط Love Blooming
+    ========================================= */
+    .strips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 14px;
+      max-width: 680px;
+      margin: 10px auto;
+    }
+    @media (min-width: 620px) {
+      .strips-grid { grid-template-columns: repeat(3, 1fr); gap: 24px 20px; }
+    }
+    .photo-strip {
+      position: relative;
+      background: #fffbf7;
+      border-radius: 6px;
+      padding: 14px 10px 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      border: 1px solid #f0d7dc;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      text-align: center;
+      color: #6b3847;
+    }
+    .photo-strip:hover {
+      transform: translateY(-6px) rotate(-1deg) scale(1.03);
+      box-shadow: 0 22px 45px rgba(244, 114, 161, 0.35);
+    }
+    .strip-top-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 0.92rem;
+      color: #8c4d5e;
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+    .strip-frames {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+    .strip-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .strip-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .strip-emoji-art { font-size: 2.35rem; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12)); }
+    .strip-mini-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: rgba(90, 35, 50, 0.78);
+      margin-top: 2px;
+      font-family: 'Cairo', sans-serif;
+    }
+    .strip-heart-pin {
+      position: absolute;
+      top: 4px; left: 4px;
+      font-size: 0.75rem;
+    }
+    .strip-footer {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.4rem;
+      color: #6b3847;
+      margin-top: 10px;
+      line-height: 1;
+    }
+
+    /* =========================================
+       قسم الأغنية (مشغل أنيق مثل الفيديو)
+    ========================================= */
+    .music-card {
+      max-width: 440px;
+      margin: 20px auto;
+      background: #14080a;
+      border: 1px solid rgba(249, 181, 204, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-lux);
+    }
+    .music-card-top {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .album-cover {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--gold-soft);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+    .album-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .track-meta { flex: 1; text-align: start; }
+    .track-title { font-size: 1.15rem; font-weight: 700; color: var(--cream); margin-bottom: 4px; }
+    .track-artist { font-size: 0.88rem; color: var(--blush); }
+
+    .progress-bar-bg {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+      cursor: pointer;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blush-bright), var(--gold-soft));
+      border-radius: 99px;
+      transition: width 0.25s linear;
+    }
+    .time-row { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255, 243, 246, 0.72); }
+
+    .player-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .ctrl-btn:hover { color: var(--blush); transform: scale(1.15); }
+    .play-main-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush-bright), #c12b62);
+      color: #fff;
+      border: 2px solid var(--gold-soft);
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(244, 114, 161, 0.35);
+      transition: transform 0.25s ease;
+    }
+    .play-main-btn:hover { transform: scale(1.08); }
+
+    .yt-link-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 22px;
+      border-radius: 99px;
+      border: 1px solid rgba(249, 181, 204, 0.5);
+      color: var(--blush);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .yt-link-btn:hover { background: var(--blush-bright); color: #fff; border-color: var(--blush-bright); }
+
+    /* =========================================
+       قسم الاحتفال (بطاقة + شرائط زينة Confetti)
+    ========================================= */
+    .celebrate-zone { text-align: center; margin-top: 10px; }
+    .celebrate-btn {
+      background: linear-gradient(135deg, var(--gold), #e05388);
+      color: #fff;
+      border: 1.5px solid rgba(255, 248, 241, 0.6);
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 22px rgba(212, 175, 55, 0.28);
+      transition: transform 0.3s ease;
+    }
+    .celebrate-btn:hover { transform: translateY(-3px) scale(1.05); }
+
+    .celebration-card {
+      max-width: 500px;
+      margin: 22px auto 0;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, #fffcf7, #f9e6ed);
+      border: 2px solid var(--gold);
+      color: var(--ink-dark);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      display: none;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .celebration-card.show { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* =========================================
+       نافذة تكبير الصورة أو الشريط (Lightbox)
+    ========================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 4, 8, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2500;
+      padding: 18px;
+    }
+    .lightbox.active { display: flex; animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 86vh;
+      background: #fffaf5;
+      padding: 12px 12px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--gold-soft);
+      text-align: center;
+      color: var(--ink-dark);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6);
+      overflow-y: auto;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .lightbox-caption { margin-top: 10px; font-weight: 700; font-size: 0.98rem; color: var(--ink-dark); }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-soft);
+      background: #5c1421;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2600;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* مطر الإيموجيات */
+    .emoji-rain-item {
+      position: fixed;
+      top: -55px;
+      z-index: 2700;
+      pointer-events: none;
+      animation: emojiFall linear forwards;
+    }
+    @keyframes emojiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 0.95; }
+      100% { transform: translateY(112vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* شرائط الاحتفال (Confetti Streamers) */
+    .confetti-piece {
+      position: fixed;
+      top: -26px;
+      z-index: 2800;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) rotateX(0deg); opacity: 1; }
+      100% { transform: translateY(112vh) rotate(720deg) rotateX(540deg); opacity: 0.15; }
+    }
+
+    @media (max-width: 520px) {
+      .parchment-card { padding: 48px 20px 38px; }
+      .letter-handwritten { font-size: 1.28rem; }
+      .hub-title { font-size: 2.35rem; }
+      .cat-roamer { width: 132px; height: 132px; }
+      @keyframes catMoveAround {
+        0%   { left: 2%;   bottom: 8px;  transform: rotate(-4deg); }
+        30%  { left: 32%;  bottom: 20px; transform: rotate(3deg); }
+        60%  { left: calc(100% - 138px); bottom: 10px; transform: rotate(5deg); }
+        100% { left: 2%;   bottom: 8px;  transform: rotate(-4deg); }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- طبقة البتلات/القلوب الخلفية الهادئة -->
+  <div id="ambient-layer"></div>
+
+  <!-- زر تبديل اللغة -->
+  <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+
+  <!-- زر موسيقى عائم مصغّر -->
+  <button class="mini-music-btn" id="miniMusicBtn" onclick="toggleMusic()" title="Music">🎵</button>
+  <audio id="bgMusic" loop></audio>
+
+  <!-- ========================================
+       1. شاشة الظرف ثلاثي الأبعاد
+  ======================================== -->
+  <div id="intro-screen">
+    <div class="intro-top-emoji">❤️❤️</div>
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="envelope-letter">
+          <div style="font-size:1.35rem; margin-bottom:4px;">🎀</div>
+          <h3 style="color:#8c1d40; font-size:1.05rem; margin-bottom:4px;" id="envTitle">لديك رسالة خاصة 💌</h3>
+          <p style="font-size:0.82rem; color:#7a4b61;" id="envSubtitle">مفاجأة صُنعت بكل حب</p>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        <div class="heart-seal">❤️</div>
+      </div>
+    </div>
+    <p class="intro-hint" id="introHint">اضغط على الظرف لفتحه ✨</p>
+  </div>
+
+  <!-- القط الصغير المتحرك في الواجهة الرئيسية -->
+  <div class="hub-mini-cat" id="hubMiniCat" onclick="petCat(this)" title="Meow!"></div>
+
+  <!-- ========================================
+       2. حاوية التطبيق التفاعلي (Single Page App)
+  ======================================== -->
+  <main id="app-shell">
+
+    <!-- (A) الواجهة الرئيسية (Hub) -->
+    <section class="view active" id="view-hub">
+      <div class="top-emoji-badge">🥹❤️</div>
+      <h1 class="hub-title" id="hubTitle"></h1>
+      <p class="hub-subtitle" id="hubSub"></p>
+
+      <!-- العداد الزمني المباشر -->
+      <div class="counter-strip">
+        <div class="c-box"><span class="c-num" id="days">0</span><span class="c-lbl" id="lblDays">يوم</span></div>
+        <div class="c-box"><span class="c-num" id="hours">0</span><span class="c-lbl" id="lblHours">ساعة</span></div>
+        <div class="c-box"><span class="c-num" id="minutes">0</span><span class="c-lbl" id="lblMinutes">دقيقة</span></div>
+        <div class="c-box"><span class="c-num" id="seconds">0</span><span class="c-lbl" id="lblSeconds">ثانية</span></div>
+      </div>
+
+      <!-- قائمة الأقسام الكيوت مثل الفيديو -->
+      <div class="hub-grid">
+        <!-- 1. رسالتي لك -->
+        <div class="hub-item" onclick="navigateTo('message')">
+          <div class="hub-icon-wrap" id="icon-message"></div>
+          <span class="hub-item-label" id="lblNavMessage">رسالتي لك</span>
+        </div>
+
+        <!-- 2. صور ذكرياتنا -->
+        <div class="hub-item" onclick="navigateTo('pics')">
+          <div class="hub-icon-wrap" id="icon-pics"></div>
+          <span class="hub-item-label" id="lblNavPics">صور ذكرياتنا</span>
+        </div>
+
+        <!-- 3. لماذا أنتِ كيوت (6 أسباب + القط بالورد) -->
+        <div class="hub-item" onclick="navigateTo('reasons')">
+          <div class="hub-icon-wrap" id="icon-reasons"></div>
+          <span class="hub-item-label" id="lblNavReasons">أسباب تجعلك مميزة</span>
+        </div>
+
+        <!-- 4. أشياء تحبينها (شرائط Love Blooming) -->
+        <div class="hub-item" onclick="navigateTo('likes')">
+          <div class="hub-icon-wrap" id="icon-likes"></div>
+          <span class="hub-item-label" id="lblNavLikes">أشياء تحبينها</span>
+        </div>
+
+        <!-- 5. أغنيتنا -->
+        <div class="hub-item" onclick="navigateTo('song')">
+          <div class="hub-icon-wrap" id="icon-song"></div>
+          <span class="hub-item-label" id="lblNavSong">أغنيتنا</span>
+        </div>
+
+        <!-- 6. احتفالية النهاية -->
+        <div class="hub-item" onclick="navigateTo('celebrate')">
+          <div class="hub-icon-wrap" id="icon-celebrate"></div>
+          <span class="hub-item-label" id="lblNavCelebrate">اضغط للاحتفال</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- (B) قسم الرسالة الرئيسية (الورقة العتيقة المزينة بالورود والبجع) -->
+    <section class="view" id="view-message">
+      <div class="parchment-card">
+        <!-- زوايا ورود SVG ناعمة -->
+        <svg class="floral-corner fc-tl" viewBox="0 0 100 100">
+          <path d="M5,5 Q45,10 65,45 Q30,45 5,80 Z" fill="rgba(232,160,178,0.28)"/>
+          <circle cx="26" cy="24" r="14" fill="#f5bccb"/>
+          <circle cx="26" cy="24" r="8" fill="#e48ea6"/>
+          <circle cx="48" cy="18" r="10" fill="#fde2ea"/>
+          <circle cx="18" cy="48" r="10" fill="#f9d5df"/>
+          <path d="M35,32 C50,24 62,32 54,44 C44,44 38,38 35,32Z" fill="#9fb89f"/>
+          <path d="M22,36 C16,50 22,64 34,58 C34,48 28,40 22,36Z" fill="#89a589"/>
+          <circle cx="62" cy="14" r="3" fill="#d4af37"/>
+          <circle cx="12" cy="64" r="3" fill="#d4af37"/>
+        </svg>
+        <svg class="floral-corner fc-tr" viewBox="0 0 100 100"><path d="M5,5 Q45,10 65,45 Q30,45 5,80 Z" fill="rgba(232,160,178,0.28)"/><circle cx="26" cy="24" r="14" fill="#f5bccb"/><circle cx="26" cy="24" r="8" fill="#e48ea6"/><circle cx="48" cy="18" r="10" fill="#fde2ea"/><circle cx="18" cy="48" r="10" fill="#f9d5df"/><path d="M35,32 C50,24 62,32 54,44 C44,44 38,38 35,32Z" fill="#9fb89f"/><path d="M22,36 C16,50 22,64 34,58 C34,48 28,40 22,36Z" fill="#89a589"/><circle cx="62" cy="14" r="3" fill="#d4af37"/><circle cx="12" cy="64" r="3" fill="#d4af37"/></svg>
+        <svg class="floral-corner fc-bl" viewBox="0 0 100 100"><path d="M5,5 Q45,10 65,45 Q30,45 5,80 Z" fill="rgba(232,160,178,0.28)"/><circle cx="26" cy="24" r="14" fill="#f5bccb"/><circle cx="26" cy="24" r="8" fill="#e48ea6"/><circle cx="48" cy="18" r="10" fill="#fde2ea"/><circle cx="18" cy="48" r="10" fill="#f9d5df"/><path d="M35,32 C50,24 62,32 54,44 C44,44 38,38 35,32Z" fill="#9fb89f"/><path d="M22,36 C16,50 22,64 34,58 C34,48 28,40 22,36Z" fill="#89a589"/><circle cx="62" cy="14" r="3" fill="#d4af37"/><circle cx="12" cy="64" r="3" fill="#d4af37"/></svg>
+        <svg class="floral-corner fc-br" viewBox="0 0 100 100"><path d="M5,5 Q45,10 65,45 Q30,45 5,80 Z" fill="rgba(232,160,178,0.28)"/><circle cx="26" cy="24" r="14" fill="#f5bccb"/><circle cx="26" cy="24" r="8" fill="#e48ea6"/><circle cx="48" cy="18" r="10" fill="#fde2ea"/><circle cx="18" cy="48" r="10" fill="#f9d5df"/><path d="M35,32 C50,24 62,32 54,44 C44,44 38,38 35,32Z" fill="#9fb89f"/><path d="M22,36 C16,50 22,64 34,58 C34,48 28,40 22,36Z" fill="#89a589"/><circle cx="62" cy="14" r="3" fill="#d4af37"/><circle cx="12" cy="64" r="3" fill="#d4af37"/></svg>
+
+        <div class="letter-emoji-top">🥹❤️</div>
+        <h2 class="letter-heading-script">for chaba diyali</h2>
+        <p class="letter-handwritten" id="letterBody"></p>
+
+        <!-- رسم أنيق لبجعتين يشكلان قلباً في أسفل الورقة -->
+        <svg class="swans-ornament" viewBox="0 0 200 95" fill="none">
+          <path d="M20 82 Q100 72 180 82" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+          <path d="M40 76 C32 56 54 44 68 58 C78 68 92 66 96 52 C100 38 92 16 74 22 C63 25 60 35 64 41" fill="#fffaf3" stroke="#cfa98b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M160 76 C168 56 146 44 132 58 C122 68 108 66 104 52 C100 38 108 16 126 22 C137 25 140 35 136 41" fill="#fffaf3" stroke="#cfa98b" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="71" cy="27" r="1.5" fill="#421723"/>
+          <circle cx="129" cy="27" r="1.5" fill="#421723"/>
+          <path d="M63 30 L57 32 L63 34 Z" fill="#e5977c"/>
+          <path d="M137 30 L143 32 L137 34 Z" fill="#e5977c"/>
+          <text x="100" y="20" text-anchor="middle" font-size="14" fill="#d94f78">♥</text>
+        </svg>
+      </div>
+      <div class="back-btn-wrap"><button class="back-btn" onclick="goBack()">رجوع</button></div>
+    </section>
+
+    <!-- (C) قسم صور ذكرياتنا (كومة -> حبل Gingham بمشابك + مطر إيموجيات عند التكبير) -->
+    <section class="view" id="view-pics">
+      <div class="top-emoji-badge">🥹❤️</div>
+      <h2 class="section-script-title" id="galleryTitle"></h2>
+      <p class="section-hint" id="gallerySub"></p>
+
+      <div class="stack-stage" id="photoStack">
+        <div class="garland-string"></div>
+        <!-- تُبنى الصور هنا ديناميكياً من CONFIG.photos -->
+      </div>
+
+      <div class="back-btn-wrap"><button class="back-btn" onclick="goBack()">رجوع</button></div>
+    </section>
+
+    <!-- (D) قسم 6 أسباب تجعلك كيوت + القط المتحرك بالورد -->
+    <section class="view" id="view-reasons">
+      <div class="top-emoji-badge">🥹❤️</div>
+      <div class="reasons-stage">
+        <h2 class="reasons-heading" id="reasonsTitle"></h2>
+        <ul class="reasons-list" id="reasonsList"></ul>
+
+        <!-- القط الكيوت الحامل لباقة ورد توليب يتحرك من مكان لآخر -->
+        <div class="cat-roamer" id="roamingCat" onclick="petCat(this)" title="Tap me! 🎀"></div>
+      </div>
+      <div class="back-btn-wrap"><button class="back-btn" onclick="goBack()">رجوع</button></div>
+    </section>
+
+    <!-- (E) قسم أشياء تحبينها (شرائط Love Blooming) -->
+    <section class="view" id="view-likes">
+      <div class="top-emoji-badge">🎀💗</div>
+      <h2 class="section-script-title" id="likesTitle"></h2>
+      <p class="section-hint" id="likesSub"></p>
+      <div class="strips-grid" id="stripsGrid"></div>
+      <div class="back-btn-wrap"><button class="back-btn" onclick="goBack()">رجوع</button></div>
+    </section>
+
+    <!-- (F) قسم الأغنية -->
+    <section class="view" id="view-song">
+      <div class="top-emoji-badge">🎶❤️</div>
+      <h2 class="section-script-title" id="songSectionTitle"></h2>
+      <div class="music-card">
+        <div class="music-card-top">
+          <div class="album-cover"><img id="songCover" src="1.jpeg" alt="cover" onerror="this.style.background='#f5d6df'"></div>
+          <div class="track-meta">
+            <div class="track-title" id="trackTitle"></div>
+            <div class="track-artist" id="trackArtist"></div>
+          </div>
+          <span style="font-size:1.4rem; cursor:pointer;" onclick="triggerEmojiRain(15)">💖</span>
+        </div>
+        <div class="progress-bar-bg" onclick="seekAudio(event)">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="durationTime">0:00</span>
+        </div>
+        <div class="player-controls">
+          <button class="ctrl-btn" onclick="restartAudio()">⏮</button>
+          <button class="play-main-btn" id="playMainBtn" onclick="toggleMusic()">▶</button>
+          <button class="ctrl-btn" onclick="triggerEmojiRain(18)">✨</button>
+        </div>
+        <div style="text-align:center;">
+          <a id="ytLinkBtn" href="#" target="_blank" rel="noopener" class="yt-link-btn" style="display:none;"></a>
+          <p id="noAudioNote" style="font-size:0.8rem; color:#f9b5cc; margin-top:10px; opacity:0.8;"></p>
+        </div>
+      </div>
+      <div class="back-btn-wrap"><button class="back-btn" onclick="goBack()">رجوع</button></div>
+    </section>
+
+    <!-- (G) قسم الاحتفال والبطاقة + شرائط الزينة (Confetti) -->
+    <section class="view" id="view-celebrate">
+      <div class="top-emoji-badge">🌟🎉</div>
+      <h2 class="section-script-title" id="finalTitle"></h2>
+      <p class="section-hint" id="finalSub"></p>
+      <div class="celebrate-zone">
+        <button class="celebrate-btn" id="celebrateBtn" onclick="celebrateNow()"></button>
+        <div class="celebration-card" id="celebrationCard">
+          <div style="font-size:2.4rem; margin-bottom:6px;">🎂💖🎊</div>
+          <h3 style="color:#b81d55; font-size:1.45rem; margin-bottom:8px;" id="celebTitle"></h3>
+          <p style="color:#4a1c28; font-size:1.05rem; line-height:1.7;" id="celebText"></p>
+        </div>
+      </div>
+      <div class="back-btn-wrap"><button class="back-btn" onclick="goBack()">رجوع</button></div>
+    </section>
+
+  </main>
+
+  <!-- نافذة عرض الصورة أو الشريط عن قرب -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event, true)">×</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // إعدادات الموقع الرئيسية (CONFIG) — عدّل هنا فقط لأي زبون جديد!
+    // =========================================================================
+    const CONFIG = {
+      // تاريخ بداية العداد الزمني (السنة-الشهر-اليوم)
+      startDate: "2024-02-14T00:00:00",
+
+      // رابط ملف MP3 مباشر (أو ضع اسم الملف مثل "song.mp3" في نفس المجلد)
+      musicUrl: "End_Of_Beginig.mp3",
+      // رابط يوتيوب اختياري يظهر كزر أنيق أسفل المشغل
+      youtubeUrl: "https://www.youtube.com/watch?v=B3Z4XGAxJB0&list=RDB3Z4XGAxJB0&start_radio=1",
+      // صورة غلاف الأغنية
+      songCover: "1.jpeg",
+      trackTitleAr: "أغنيتنا المفضلة 🎶",
+      trackTitleEn: "Our Special Song 🎶",
+      trackArtistAr: "مُهداة لك بكل حب",
+      trackArtistEn: "Dedicated to you",
+
+      // اختياري: إذا أردت وضع صورة PNG أو GIF لقط حقيقي يحمل ورد، ضع اسم الملف هنا (مثل "cat.png")
+      // وإذا تركته فارغاً سيظهر القط الكيوت المرسوم المدمج داخل الموقع تلقائياً!
+      catStickerUrl: "cat.gif",
+
+      // نص الرسالة (for chaba diyali) — محفوظ كما أرسلته تماماً
+      letterContent: `Honestly, ma n3refch kifah nwasseflek chhal nti 3ziza 3liya. Wlh, there's something about you that makes everything feel a little better. Every time I talk to you, even the simplest conversation puts a smile on my face.
+
+You're one of those rare people li ki t3arafhom tahmed rabi 3lihom. 3andek wahed l'énergie zwina, qalbek n9i, w rohek haniya li ykhalouk different 3la ga3 nas. Your kindness, your way of talking, and even the smallest things you do make you unforgettable.
+
+I hope you never change, because the world needs more people with a heart like yours. Dima khallik hakda, tdhakri, tfar7i, w tkhalli dak nour li fik yban.
+
+And never forget belli kayen wahed ychouf fik insan exceptional, y9adrek بزاف, w ytmennalek ghir ga3 lkhir. You deserve all the happiness in the world, chaba diyali. 💗✨`,
+
+      // صور قسم الذكريات (تأكد من وجودها في نفس المجلد بجانب index.html)
+      photos: [
+        { src: "1.jpeg", captionAr: "أجمل نظرة في حياتي ✨", captionEn: "The prettiest look in my life ✨" },
+        { src: "2.jpeg", captionAr: "لحظة أمان لا تُنسى 🌸", captionEn: "An unforgettable moment of peace 🌸" },
+        { src: "3.jpeg", captionAr: "ذكرياتنا المضحكة دائماً ❤️", captionEn: "Our funny memories forever ❤️" },
+        { src: "4.jpeg", captionAr: "يدي في يدك للأبد 🤍", captionEn: "Hand in hand forever 🤍" }
+      ],
+
+      // شرائط Love Blooming (قسم أشياء تحبينها) — يمكنك وضع img لكل خانة لو أردت استبدال الإيموجي بصور!
+      photoStrips: [
+        {
+          topNote: "Pretty in pink",
+          footer: "Love Blooming",
+          frames: [
+            { emoji: "🎀", tag: "bows", bg: "#fde4ec", img: "" },
+            { emoji: "🌹", tag: "roses", bg: "#f4d2da", img: "" },
+            { emoji: "🐱", tag: "kitties", bg: "#fbe8ee", img: "" }
+          ]
+        },
+        {
+          topNote: "Soft & sweet",
+          footer: "Love Blooming",
+          frames: [
+            { emoji: "🍓", tag: "berries", bg: "#ffe4e6", img: "" },
+            { emoji: "🐥", tag: "cuties", bg: "#fff5d6", img: "" },
+            { emoji: "🌸", tag: "sakura", bg: "#fce7f3", img: "" }
+          ]
+        },
+        {
+          topNote: "Cozy vibes",
+          footer: "Love Blooming",
+          frames: [
+            { emoji: "☕", tag: "coffee", bg: "#f3e5da", img: "" },
+            { emoji: "🧸", tag: "plushies", bg: "#efe0d1", img: "" },
+            { emoji: "🌷", tag: "tulips", bg: "#fde6ee", img: "" }
+          ]
+        },
+        {
+          topNote: "Dreamy days",
+          footer: "Love Blooming",
+          frames: [
+            { emoji: "🐰", tag: "bunnies", bg: "#f9e8ee", img: "" },
+            { emoji: "🦋", tag: "magic", bg: "#e8effa", img: "" },
+            { emoji: "🌙", tag: "moonlight", bg: "#e3e1f2", img: "" }
+          ]
+        },
+        {
+          topNote: "Pure heart",
+          footer: "Love Blooming",
+          frames: [
+            { emoji: "🦌", tag: "gentle", bg: "#f5e7dc", img: "" },
+            { emoji: "🧁", tag: "sweets", bg: "#ffe8f0", img: "" },
+            { emoji: "🤍", tag: "peace", bg: "#f6f0ee", img: "" }
+          ]
+        },
+        {
+          topNote: "Always special",
+          footer: "Love Blooming",
+          frames: [
+            { emoji: "🦊", tag: "charm", bg: "#fce5d4", img: "" },
+            { emoji: "🐈", tag: "cuddles", bg: "#f2e5e8", img: "" },
+            { emoji: "💐", tag: "blooms", bg: "#fbe6ef", img: "" }
+          ]
+        }
+      ],
+
+      // النصوص بالعربية
+      ar: {
+        langBtn: "EN",
+        envTitle: "لديك رسالة خاصة 💌",
+        envSubtitle: "مفاجأة صُنعت بكل حب",
+        introHint: "اضغط على الظرف لفتحه ✨",
+        hubTitle: "مفاجأة خاصة لكِ",
+        hubSub: "اختاري أي ركن لتفتحي جزءاً من هديتكِ 🎀",
+        days: "يوم", hours: "ساعة", minutes: "دقيقة", seconds: "ثانية",
+        navMessage: "رسالتي لك",
+        navPics: "صور ذكرياتنا",
+        navReasons: "أسباب تجعلك مميزة",
+        navLikes: "أشياء تحبينها",
+        navSong: "أغنيتنا",
+        navCelebrate: "اضغط للاحتفال",
+        backBtn: "رجوع",
+        galleryTitle: "أجمل ذكرياتنا",
+        gallerySub: "اضغطي على الصور لتظهر جميعها معلّقة، ثم اضغطي على أي صورة لعرضها عن قرب",
+        reasonsTitle: "6 أسباب تجعلك أجمل فتاة",
+        reasons: [
+          "Honestly, one of the things I love most about you is your beautiful heart.",
+          "9albek dima tayeb w hanin, w dima tetmennay lkhir lga3 nas men 9albek.",
+          "Even the smallest details fik ykhalouk special b tari9a ma y9der hata wahed ykoun kifek.",
+          " Your spontaneous reactions are just too adorable, w 3afwiytek fi kolchi 3andha wahed ljamal khass.",
+          "You love, you care, and you appreciate people so naturally, bla takallof w bla ma t7awli. And honestly, you have that kind of presence li ykhalli ay blasa twelli a7la ki tkouni fiha.",
+          "Never underestimate how beautiful your little things are, because sometimes the smallest details are what make someone truly unforgettable. 🥹💗."
+        ],
+        likesTitle: "أشياء لطيفة تشبهكِ",
+        likesSub: "اضغطي على أي شريط لرؤيته عن قرب 🎀",
+        songSectionTitle: "أغنيتنا الخاصة",
+        ytBtn: "استمع عبر يوتيوب ↗",
+        noAudioNote: "ملاحظة: ضع رابط ملف MP3 أو اسم ملف صوتي داخل CONFIG.musicUrl ليعمل الصوت تلقائياً.",
+        finalTitle: "أغلقي عينيكِ وتمنّي أمنية",
+        finalSub: "إلى مزيد من السنين والذكريات الجميلة معاً ✨",
+        celebrateBtn: "اضغط للاحتفال 🎉",
+        celebTitle: "يارب تتحقق كل أمنياتك! 🎉💖",
+        celebText: "تستاهلين كل الفرح، الحب، والضحك في هذا العالم، اليوم وكل يوم ✨"
+      },
+
+      // النصوص بالإنجليزية
+      en: {
+        langBtn: "عربي",
+        envTitle: "You have a special letter 💌",
+        envSubtitle: "Made with all my love",
+        introHint: "Tap the envelope to open ✨",
+        hubTitle: "Made Just For You",
+        hubSub: "Tap any cute corner to open your surprise 🎀",
+        days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+        navMessage: "message",
+        navPics: "fav pics",
+        navReasons: "why u are cute!",
+        navLikes: "things u like",
+        navSong: "song",
+        navCelebrate: "celebrate",
+        backBtn: "back",
+        galleryTitle: "Our Fav Pics",
+        gallerySub: "Tap the stack to reveal all hanging photos, then tap any photo to zoom in",
+        reasonsTitle: "6 reasons make you the most cute girl",
+        reasons: [
+          "You're so sweet and kind.",
+          "You always want the best for everyone.",
+          "You're so cute and adorable.",
+          "Your little reactions are pure magic.",
+          "You're effortlessly lovable just as you are.",
+          "You brighten every room you walk into."
+        ],
+        likesTitle: "Cute Things You Love",
+        likesSub: "Tap any photobooth strip to view it up close 🎀",
+        songSectionTitle: "Our Song",
+        ytBtn: "Listen on YouTube ↗",
+        noAudioNote: "Tip: set CONFIG.musicUrl to your MP3 file or link to enable background playback.",
+        finalTitle: "Close Your Eyes & Make a Wish",
+        finalSub: "Here's to many more lovely memories together ✨",
+        celebrateBtn: "Tap to Celebrate 🎉",
+        celebTitle: "May All Your Wishes Come True! 🎉💖",
+        celebText: "You deserve all the love and happiness in the world, today and always ✨"
+      }
+    };
+
+    // رسومات SVG كيوت مدمجة داخل الكود (تعمل بدون أي ملفات خارجية!)
+    const ICONS = {
+      bunnyLop: `<svg viewBox="0 0 100 100"><ellipse cx="26" cy="52" rx="13" ry="26" fill="#d9a679" transform="rotate(18 26 52)" stroke="#fff" stroke-width="2.5"/><ellipse cx="74" cy="52" rx="13" ry="26" fill="#d9a679" transform="rotate(-18 74 52)" stroke="#fff" stroke-width="2.5"/><ellipse cx="50" cy="56" rx="28" ry="26" fill="#edd0b2" stroke="#fff" stroke-width="2.5"/><ellipse cx="50" cy="65" rx="18" ry="13" fill="#fff4ea"/><circle cx="39" cy="52" r="3.8" fill="#2d1419"/><circle cx="61" cy="52" r="3.8" fill="#2d1419"/><circle cx="38" cy="50.5" r="1.3" fill="#fff"/><circle cx="60" cy="50.5" r="1.3" fill="#fff"/><circle cx="33" cy="60" r="4.5" fill="#f7a8be" opacity="0.55"/><circle cx="67" cy="60" r="4.5" fill="#f7a8be" opacity="0.55"/><path d="M47 59 Q50 56 53 59 Q50 63 47 59Z" fill="#e87996"/><path d="M46 64 Q50 68 54 64" stroke="#5a342e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="72" y="26" font-size="18">💌</text></svg>`,
+      bunnyWhite: `<svg viewBox="0 0 100 100"><ellipse cx="36" cy="26" rx="9" ry="22" fill="#fff" transform="rotate(-12 36 26)" stroke="#f6c1d3" stroke-width="2"/><ellipse cx="36" cy="26" rx="4.5" ry="14" fill="#fbc8d8" transform="rotate(-12 36 26)"/><ellipse cx="64" cy="26" rx="9" ry="22" fill="#fff" transform="rotate(12 64 26)" stroke="#f6c1d3" stroke-width="2"/><ellipse cx="64" cy="26" rx="4.5" ry="14" fill="#fbc8d8" transform="rotate(12 64 26)"/><ellipse cx="50" cy="58" rx="28" ry="25" fill="#fff" stroke="#f6c1d3" stroke-width="2"/><circle cx="39" cy="54" r="3.5" fill="#3a1822"/><circle cx="61" cy="54" r="3.5" fill="#3a1822"/><circle cx="38" cy="52.8" r="1.2" fill="#fff"/><circle cx="60" cy="52.8" r="1.2" fill="#fff"/><circle cx="32" cy="61" r="4.5" fill="#f79eb9" opacity="0.6"/><circle cx="68" cy="61" r="4.5" fill="#f79eb9" opacity="0.6"/><path d="M46 61 Q50 65 54 61" stroke="#c96b86" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M36 79 C30 74 30 88 46 82 C62 88 62 74 56 79 Z" fill="#f48db1" stroke="#fff" stroke-width="1.2"/><circle cx="46" cy="80" r="3" fill="#ffccd9"/></svg>`,
+      bow: `<svg viewBox="0 0 100 100"><path d="M48 48 C30 20 8 28 16 50 C20 62 38 60 48 50Z" fill="#ebb5c5" stroke="#fff" stroke-width="2.5"/><path d="M52 48 C70 20 92 28 84 50 C80 62 62 60 52 50Z" fill="#ebb5c5" stroke="#fff" stroke-width="2.5"/><path d="M44 54 L26 84 L38 80 L48 58Z" fill="#df9fb2" stroke="#fff" stroke-width="1.5"/><path d="M56 54 L74 84 L62 80 L52 58Z" fill="#df9fb2" stroke="#fff" stroke-width="1.5"/><ellipse cx="50" cy="50" rx="10" ry="10" fill="#f5cbd7" stroke="#fff" stroke-width="2"/><path d="M22 44 Q34 40 44 48" stroke="#c97d95" stroke-width="2" fill="none" opacity="0.5"/><path d="M78 44 Q66 40 56 48" stroke="#c97d95" stroke-width="2" fill="none" opacity="0.5"/></svg>`,
+      tulips: `<svg viewBox="0 0 100 100"><path d="M48 86 Q44 62 36 42" stroke="#5c9b64" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 86 Q50 58 50 32" stroke="#4f8c57" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 86 Q58 62 68 42" stroke="#5c9b64" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 72 Q26 68 24 50 Q42 52 48 70Z" fill="#6fb177"/><path d="M54 74 Q74 68 78 52 Q58 54 52 72Z" fill="#6fb177"/><path d="M26 32 C22 48 42 52 44 36 C44 26 36 22 36 30 C32 22 26 24 26 32Z" fill="#f58ab0" stroke="#fff" stroke-width="1.8"/><path d="M40 22 C38 40 62 40 60 22 C58 14 52 14 50 22 C48 14 42 14 40 22Z" fill="#f9a7c4" stroke="#fff" stroke-width="1.8"/><path d="M58 32 C56 48 76 50 76 34 C76 24 68 22 66 30 C64 22 58 24 58 32Z" fill="#f274a0" stroke="#fff" stroke-width="1.8"/><path d="M42 74 C36 69 36 82 50 76 C64 82 64 69 58 74 Z" fill="#f48db1" stroke="#fff" stroke-width="1.5"/></svg>`,
+      kittyBow: `<svg viewBox="0 0 100 100"><polygon points="24,42 20,18 42,30" fill="#fff" stroke="#f5bdd0" stroke-width="2.5" stroke-linejoin="round"/><polygon points="25,38 23,23 37,31" fill="#fbc8d8"/><polygon points="76,42 80,18 58,30" fill="#fff" stroke="#f5bdd0" stroke-width="2.5" stroke-linejoin="round"/><polygon points="75,38 77,23 63,31" fill="#fbc8d8"/><ellipse cx="50" cy="56" rx="30" ry="26" fill="#fff" stroke="#f5bdd0" stroke-width="2.5"/><circle cx="38" cy="54" r="4" fill="#3a1822"/><circle cx="62" cy="54" r="4" fill="#3a1822"/><circle cx="37" cy="52.6" r="1.4" fill="#fff"/><circle cx="61" cy="52.6" r="1.4" fill="#fff"/><ellipse cx="30" cy="62" rx="5.5" ry="3.5" fill="#f9a8c4" opacity="0.7"/><ellipse cx="70" cy="62" rx="5.5" ry="3.5" fill="#f9a8c4" opacity="0.7"/><path d="M46 61 Q50 65 54 61" stroke="#c96b86" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M36 78 C29 72 29 88 50 82 C71 88 71 72 64 78 Z" fill="#d8b4e2" stroke="#fff" stroke-width="1.5"/><circle cx="50" cy="80" r="3.5" fill="#efe2f4"/></svg>`,
+      giftBox: `<svg viewBox="0 0 100 100"><rect x="20" y="42" width="60" height="44" rx="8" fill="#f6adc6" stroke="#fff" stroke-width="2.5"/><rect x="16" y="32" width="68" height="16" rx="5" fill="#f48db1" stroke="#fff" stroke-width="2.5"/><rect x="44" y="32" width="12" height="54" fill="#edd188"/><path d="M48 32 C34 10 18 18 28 32 Z" fill="#edd188" stroke="#fff" stroke-width="1.5"/><path d="M52 32 C66 10 82 18 72 32 Z" fill="#edd188" stroke="#fff" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#f9e39e"/><text x="74" y="24" font-size="16">✨</text><text x="16" y="26" font-size="14">🎉</text></svg>`
+    };
+
+    // القط الكيوت الحامل لباقة التوليب بالفيونكة (مستوحى من اللقطة المرسلة بستايل ملصق أبيض!)
+    function getFlowerCatMarkup() {
+      if (CONFIG.catStickerUrl) {
+        return `<img src="${CONFIG.catStickerUrl}" alt="Cute Cat">`;
+      }
+      return `
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <!-- حدود الملصق البيضاء العريضة مثل الستيكر الحقيقي -->
+          <g fill="none" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="96" cy="96" rx="46" ry="42"/>
+            <polygon points="62,68 54,32 88,52"/>
+            <polygon points="128,68 136,32 104,52"/>
+            <circle cx="54" cy="112" r="28"/>
+            <path d="M40 132 L78 132 L68 164 L48 164 Z"/>
+          </g>
+          <!-- جسم القط الصغير -->
+          <ellipse cx="96" cy="136" rx="34" ry="26" fill="#f6efe8"/>
+          <ellipse cx="96" cy="142" rx="22" ry="18" fill="#fff"/>
+          <!-- الأذنان -->
+          <polygon points="62,68 54,32 88,52" fill="#8b7365"/>
+          <polygon points="65,64 60,40 82,53" fill="#f7b7cb"/>
+          <polygon points="128,68 136,32 104,52" fill="#8b7365"/>
+          <polygon points="125,64 130,40 108,53" fill="#f7b7cb"/>
+          <!-- الرأس والفرو -->
+          <ellipse cx="96" cy="90" rx="46" ry="40" fill="#fffaf4"/>
+          <path d="M54 78 Q72 48 96 52 Q122 48 138 78 Q118 68 96 76 Q72 68 54 78 Z" fill="#9c8070"/>
+          <path d="M90 54 L94 74 L98 54 L102 72 L106 55" stroke="#6d5345" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- فيونكة وردية كيوت على الأذن اليمنى -->
+          <g transform="translate(124,46) rotate(22)">
+            <path d="M-2 0 C-14 -14 -24 -2 -16 8 C-10 12 -4 6 -2 2Z" fill="#f497b6" stroke="#fff" stroke-width="1.5"/>
+            <path d="M2 0 C14 -14 24 -2 16 8 C10 12 4 6 2 2Z" fill="#f497b6" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="0" cy="1" r="5" fill="#fbc8d8" stroke="#fff" stroke-width="1.2"/>
+          </g>
+          <!-- العيون الكبيرة اللامعة + رمشة خفيفة -->
+          <g class="cat-eye">
+            <ellipse cx="78" cy="90" rx="8.5" ry="9.5" fill="#2d1518"/>
+            <circle cx="75.5" cy="86" r="3" fill="#fff"/>
+            <circle cx="80.5" cy="93.5" r="1.5" fill="#fff"/>
+          </g>
+          <g class="cat-eye">
+            <ellipse cx="114" cy="90" rx="8.5" ry="9.5" fill="#2d1518"/>
+            <circle cx="111.5" cy="86" r="3" fill="#fff"/>
+            <circle cx="116.5" cy="93.5" r="1.5" fill="#fff"/>
+          </g>
+          <!-- خدود وردية + أنف + لسان لطيف -->
+          <ellipse cx="66" cy="102" rx="8" ry="5" fill="#f9a8c4" opacity="0.65"/>
+          <ellipse cx="126" cy="102" rx="8" ry="5" fill="#f9a8c4" opacity="0.65"/>
+          <path d="M92 98 Q96 95 100 98 Q96 103 92 98Z" fill="#df7796"/>
+          <path d="M89 104 Q93 109 96 104 Q99 109 103 104" stroke="#5c2d34" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M94 106 Q96 116 101 112 Q103 108 100 106 Z" fill="#f4729d"/>
+          <!-- شعيرات القط -->
+          <g stroke="#b89d8d" stroke-width="1.3" stroke-linecap="round">
+            <line x1="56" y1="96" x2="42" y2="93"/><line x1="56" y1="102" x2="40" y2="104"/>
+            <line x1="136" y1="96" x2="150" y2="93"/><line x1="136" y1="102" x2="152" y2="104"/>
+          </g>
+          <!-- باقة ورد توليب وردية يحملها القط -->
+          <g transform="translate(-4,2)">
+            <!-- أوراق التوليب -->
+            <path d="M56 130 Q40 100 32 82" stroke="#5c9b64" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M60 130 Q58 96 54 74" stroke="#4d8a55" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M64 130 Q74 98 80 80" stroke="#5c9b64" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M52 124 Q30 116 26 98 Q46 102 56 122Z" fill="#72b67b"/>
+            <path d="M68 124 Q84 114 88 98 Q70 102 62 122Z" fill="#63a46c"/>
+            <!-- أزهار التوليب -->
+            <path d="M22 76 C18 92 38 96 40 80 C40 70 32 68 31 74 C28 66 22 69 22 76Z" fill="#f589af" stroke="#fff" stroke-width="1.4"/>
+            <path d="M44 68 C42 84 62 84 60 68 C58 60 54 60 52 66 C50 60 46 60 44 68Z" fill="#fba9c5" stroke="#fff" stroke-width="1.4"/>
+            <path d="M68 74 C66 90 86 92 86 76 C86 66 78 65 76 72 C74 64 68 66 68 74Z" fill="#ec6898" stroke="#fff" stroke-width="1.4"/>
+            <!-- غلاف الباقة الوردي -->
+            <path d="M36 122 L84 122 L70 162 L50 162 Z" fill="#fde3ec" stroke="#f497b6" stroke-width="2"/>
+            <!-- شريطة الفيونكة الكبيرة على الباقة -->
+            <path d="M60 130 C44 118 32 132 46 142 C54 144 58 136 60 132Z" fill="#f47ea6" stroke="#fff" stroke-width="1.5"/>
+            <path d="M60 130 C76 118 88 132 74 142 C66 144 62 136 60 132Z" fill="#f47ea6" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="60" cy="132" r="5" fill="#ffb8d0" stroke="#fff" stroke-width="1.2"/>
+          </g>
+          <!-- كف القط يمسك بالباقة -->
+          <ellipse cx="82" cy="132" rx="10" ry="8" fill="#fffaf4" stroke="#dfcec2" stroke-width="1.5"/>
+          <ellipse cx="116" cy="134" rx="10" ry="8" fill="#fffaf4" stroke="#dfcec2" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+
+    let currentLang = "ar";
+    let isSpread = false;
+    let isPlaying = false;
+    const audio = document.getElementById("bgMusic");
+    if (CONFIG.musicUrl) audio.src = CONFIG.musicUrl;
+
+    // تشغيل بتلات وقلوب الخلفية
+    function initAmbient() {
+      const layer = document.getElementById("ambient-layer");
+      const glyphs = ["🌸", "💗", "✨", "🌷", "🤍", "🌹"];
+      for (let i = 0; i < 16; i++) {
+        const span = document.createElement("span");
+        span.className = "ambient-dot";
+        span.textContent = glyphs[i % glyphs.length];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (13 + Math.random() * 14) + "px";
+        span.style.animationDuration = (12 + Math.random() * 14) + "s";
+        span.style.animationDelay = (-Math.random() * 16) + "s";
+        layer.appendChild(span);
+      }
+    }
+
+    // حقن الأيقونات الكيوت داخل القائمة الرئيسية والقط المتحرك
+    function injectCuteArt() {
+      document.getElementById("icon-message").innerHTML = ICONS.bunnyLop;
+      document.getElementById("icon-pics").innerHTML = ICONS.bunnyWhite;
+      document.getElementById("icon-reasons").innerHTML = ICONS.bow;
+      document.getElementById("icon-likes").innerHTML = ICONS.tulips;
+      document.getElementById("icon-song").innerHTML = ICONS.kittyBow;
+      document.getElementById("icon-celebrate").innerHTML = ICONS.giftBox;
+
+      const catHTML = getFlowerCatMarkup();
+      document.getElementById("roamingCat").innerHTML = catHTML;
+      document.getElementById("hubMiniCat").innerHTML = catHTML;
+    }
+
+    // فتح الظرف ثلاثي الأبعاد
+    function openEnvelope() {
+      document.getElementById("envelope").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("intro-screen").classList.add("hidden");
+        document.getElementById("app-shell").classList.add("visible");
+        document.getElementById("hubMiniCat").classList.add("show");
+        if (CONFIG.musicUrl) {
+          document.getElementById("miniMusicBtn").style.display = "flex";
+          // محاولة تشغيل الموسيقى برفق عند أول تفاعل
+          audio.play().then(() => {
+            isPlaying = true;
+            syncMusicUI();
+          }).catch(() => {});
+        }
+        triggerEmojiRain(20);
+      }, 1050);
+    }
+
+    // التنقل بين الأقسام داخل نفس الصفحة
+    function navigateTo(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+      document.getElementById("hubMiniCat").classList.toggle("show", viewName === "hub");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (viewName === "reasons") {
+        // إعادة تحريك ظهور الأسباب بنعومة
+        renderReasons();
+      }
+      if (viewName === "pics") {
+        isSpread = false;
+        document.getElementById("photoStack").classList.remove("spread");
+      }
+    }
+
+    function goBack() {
+      navigateTo("hub");
+    }
+
+    // مداعبة القط عند الضغط عليه
+    function petCat(el) {
+      el.classList.remove("hop");
+      void el.offsetWidth;
+      el.classList.add("hop");
+      triggerEmojiRain(14, ["💗", "🌷", "🌸", "✨", "🥹"]);
+    }
+
+    // الموسيقى
+    function toggleMusic() {
+      if (!CONFIG.musicUrl) {
+        triggerEmojiRain(10, ["🎵", "💗", "✨"]);
+        return;
+      }
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+      } else {
+        audio.play().catch(() => {});
+        isPlaying = true;
+      }
+      syncMusicUI();
+    }
+
+    function restartAudio() {
+      if (!CONFIG.musicUrl) return;
+      audio.currentTime = 0;
+      if (!isPlaying) toggleMusic();
+    }
+
+    function syncMusicUI() {
+      document.getElementById("playMainBtn").textContent = isPlaying ? "⏸" : "▶";
+      document.getElementById("miniMusicBtn").classList.toggle("playing", isPlaying);
+    }
+
+    function fmtTime(sec) {
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("currentTime").textContent = fmtTime(audio.currentTime);
+      document.getElementById("durationTime").textContent = fmtTime(audio.duration);
+    });
+
+    function seekAudio(e) {
+      if (!audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    }
+
+    // بناء قائمة الأسباب
+    function renderReasons() {
+      const t = CONFIG[currentLang];
+      const list = document.getElementById("reasonsList");
+      list.innerHTML = "";
+      t.reasons.forEach((reason, i) => {
+        const li = document.createElement("li");
+        li.textContent = reason;
+        li.style.animationDelay = (i * 0.14) + "s";
+        list.appendChild(li);
+      });
+    }
+
+    // بناء صور كومة الذكريات (بدون زر عرض/تجميع)
+    function renderPhotos() {
+      const stackEl = document.getElementById("photoStack");
+      stackEl.innerHTML = `<div class="garland-string"></div>`;
+      CONFIG.photos.forEach((p, idx) => {
+        const cap = currentLang === "ar" ? p.captionAr : p.captionEn;
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        card.innerHTML = `
+          <span class="clothespin"></span>
+          ${idx === 0 || idx === 3 ? `<span class="p-crown">👑</span>` : ""}
+          <span class="p-hearts">💗</span>
+          <div class="polaroid-inner-frame">
+            <img src="${p.src}" alt="${cap}" onerror="this.alt='Photo ${idx+1}'">
+          </div>
+          <p class="polaroid-caption">${cap}</p>
+        `;
+        card.onclick = () => {
+          if (!isSpread) {
+            isSpread = true;
+            stackEl.classList.add("spread");
+          } else {
+            openPhotoLightbox(p.src, cap);
+          }
+        };
+        stackEl.appendChild(card);
+      });
+    }
+
+    // بناء شرائط Love Blooming
+    function renderStrips() {
+      const grid = document.getElementById("stripsGrid");
+      grid.innerHTML = "";
+      CONFIG.photoStrips.forEach((strip) => {
+        const el = document.createElement("div");
+        el.className = "photo-strip";
+        const framesHTML = strip.frames.map(f => `
+          <div class="strip-frame" style="background:${f.bg}">
+            <span class="strip-heart-pin">🩷</span>
+            ${f.img
+              ? `<img src="${f.img}" alt="${f.tag}">`
+              : `<span class="strip-emoji-art">${f.emoji}</span><span class="strip-mini-tag">${f.tag}</span>`
+            }
+          </div>
+        `).join("");
+        el.innerHTML = `
+          <div class="strip-top-script">${strip.topNote}</div>
+          <div class="strip-frames">${framesHTML}</div>
+          <div class="strip-footer">${strip.footer}</div>
+        `;
+        el.onclick = () => openStripLightbox(el.outerHTML);
+        grid.appendChild(el);
+      });
+    }
+
+    // تعبئة كل نصوص اللغة
+    function renderContent() {
+      const t = CONFIG[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("langToggle").textContent = t.langBtn;
+      document.getElementById("envTitle").textContent = t.envTitle;
+      document.getElementById("envSubtitle").textContent = t.envSubtitle;
+      document.getElementById("introHint").textContent = t.introHint;
+
+      document.getElementById("hubTitle").textContent = t.hubTitle;
+      document.getElementById("hubSub").textContent = t.hubSub;
+
+      document.getElementById("lblDays").textContent = t.days;
+      document.getElementById("lblHours").textContent = t.hours;
+      document.getElementById("lblMinutes").textContent = t.minutes;
+      document.getElementById("lblSeconds").textContent = t.seconds;
+
+      document.getElementById("lblNavMessage").textContent = t.navMessage;
+      document.getElementById("lblNavPics").textContent = t.navPics;
+      document.getElementById("lblNavReasons").textContent = t.navReasons;
+      document.getElementById("lblNavLikes").textContent = t.navLikes;
+      document.getElementById("lblNavSong").textContent = t.navSong;
+      document.getElementById("lblNavCelebrate").textContent = t.navCelebrate;
+
+      document.querySelectorAll(".back-btn").forEach(btn => btn.textContent = t.backBtn);
+
+      document.getElementById("letterBody").textContent = CONFIG.letterContent;
+      document.getElementById("galleryTitle").textContent = t.galleryTitle;
+      document.getElementById("gallerySub").textContent = t.gallerySub;
+      document.getElementById("reasonsTitle").textContent = t.reasonsTitle;
+      document.getElementById("likesTitle").textContent = t.likesTitle;
+      document.getElementById("likesSub").textContent = t.likesSub;
+
+      document.getElementById("songSectionTitle").textContent = t.songSectionTitle;
+      document.getElementById("songCover").src = CONFIG.songCover;
+      document.getElementById("trackTitle").textContent = currentLang === "ar" ? CONFIG.trackTitleAr : CONFIG.trackTitleEn;
+      document.getElementById("trackArtist").textContent = currentLang === "ar" ? CONFIG.trackArtistAr : CONFIG.trackArtistEn;
+
+      const ytBtn = document.getElementById("ytLinkBtn");
+      if (CONFIG.youtubeUrl) {
+        ytBtn.href = CONFIG.youtubeUrl;
+        ytBtn.textContent = t.ytBtn;
+        ytBtn.style.display = "inline-block";
+      } else {
+        ytBtn.style.display = "none";
+      }
+      document.getElementById("noAudioNote").textContent = CONFIG.musicUrl ? "" : t.noAudioNote;
+
+      document.getElementById("finalTitle").textContent = t.finalTitle;
+      document.getElementById("finalSub").textContent = t.finalSub;
+      document.getElementById("celebrateBtn").textContent = t.celebrateBtn;
+      document.getElementById("celebTitle").textContent = t.celebTitle;
+      document.getElementById("celebText").textContent = t.celebText;
+
+      renderPhotos();
+      renderReasons();
+      renderStrips();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      renderContent();
+    }
+
+    // تكبير الصورة + مطر إيموجيات كثيف
+    function openPhotoLightbox(src, caption) {
+      document.getElementById("lightboxContent").innerHTML = `
+        <img src="${src}" alt="${caption}">
+        <p class="lightbox-caption">${caption}</p>
+      `;
+      document.getElementById("lightbox").classList.add("active");
+      triggerEmojiRain(42);
+    }
+
+    // تكبير شريط Love Blooming
+    function openStripLightbox(stripMarkup) {
+      document.getElementById("lightboxContent").innerHTML = `
+        <div style="width:240px; margin:0 auto;">${stripMarkup}</div>
+      `;
+      document.getElementById("lightbox").classList.add("active");
+      triggerEmojiRain(20, ["🎀", "💗", "🌸", "🌷", "✨"]);
+    }
+
+    function closeLightbox(e, force = false) {
+      if (force || e.target.id === "lightbox") {
+        document.getElementById("lightbox").classList.remove("active");
+      }
+    }
+
+    // مطر الإيموجيات
+    function triggerEmojiRain(count = 36, customSet = null) {
+      const emojis = customSet || ["❤️", "💖", "🥹", "🌸", "💕", "🌷", "✨", "💗", "🎀"];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "emoji-rain-item";
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = (20 + Math.random() * 18) + "px";
+          el.style.animationDuration = (2.6 + Math.random() * 2.6) + "s";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5600);
+        }, i * 52);
+      }
+    }
+
+    // الاحتفال + البطاقة + شرائط الزينة (Confetti Streamers)
+    function celebrateNow() {
+      document.getElementById("celebrationCard").classList.add("show");
+      triggerConfettiStreamers(95);
+    }
+
+    function triggerConfettiStreamers(count = 90) {
+      const colors = ["#f472a1", "#fbbf24", "#d4af37", "#fff5f7", "#d8b4fe", "#fb7185", "#93c5fd", "#fca5a5"];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.width = (7 + Math.random() * 7) + "px";
+          piece.style.height = (18 + Math.random() * 18) + "px";
+          piece.style.animationDuration = (2.7 + Math.random() * 2.8) + "s";
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 6000);
+        }, i * 24);
+      }
+    }
+
+    // العداد الزمني المباشر
+    function updateCounter() {
+      const start = new Date(CONFIG.startDate).getTime();
+      const diff = Math.max(0, Date.now() - start);
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").textContent = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+    }
+
+    initAmbient();
+    injectCuteArt();
+    renderContent();
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
